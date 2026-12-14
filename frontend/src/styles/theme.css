@@ -1,0 +1,13 @@
+/* Ajustes do alternador de tema e pequenas correções só do modo escuro. */
+.sidebar-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sidebar-foot-row .conn { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theme-toggle { flex: none; flex-wrap: nowrap; }
+.theme-toggle button { padding: 0 7px; }
+.login-theme { position: absolute; top: 16px; right: 16px; }
+.login-page { position: relative; }
+
+/* No escuro o "card" é mais escuro que o trilho do segmented: o item ativo sobe um nível */
+:root[data-theme="dark"] .segmented button.active { background: var(--border-2); }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .segmented button.active { background: var(--border-2); }
+}

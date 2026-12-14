@@ -1,0 +1,195 @@
+/* ==========================================================================
+   HelpIA — Design tokens
+   Identidade clara com base verde #136B51 (rampa OKLCH no mesmo matiz).
+   Regra: componentes usam SEMPRE estes tokens; nada de hex solto nos arquivos de área.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Marca — rampa verde gerada em OKLCH a partir de #136B51 (passo 600) */
+  --brand-50:  #ecfbf4;
+  --brand-100: #d9f7ea;
+  --brand-200: #b8ebd6;
+  --brand-300: #8cd6b9;
+  --brand-400: #5fb998;
+  --brand-500: #369374;
+  --brand-600: #136b51;  /* cor da marca */
+  --brand-700: #0f543f;
+  --brand-800: #083c2d;
+  --brand-900: #06281d;
+  --brand: var(--brand-600);
+  --brand-hover: var(--brand-700);
+  --brand-soft: var(--brand-50);      /* fundo de item ativo / destaque */
+  --brand-soft-2: var(--brand-100);
+  --on-brand: #ffffff;
+
+  /* Superfícies */
+  --bg: #f4f6f5;          /* fundo do app */
+  --bg-2: #f9faf9;        /* cabeçalhos de tabela, áreas recuadas */
+  --surface: #ffffff;     /* cards */
+  --surface-2: #f4f6f5;   /* hover, inputs secundários */
+  --surface-3: #eceeed;
+  --border: #e3e7e5;
+  --border-2: #d3d9d6;
+
+  /* Texto (nunca use cor de série/status como cor de texto de valor) */
+  --text: #15201b;
+  --text-2: #46534d;
+  --muted: #74807b;
+
+  /* Status — reservados; sempre com ícone + rótulo */
+  --good: #0a8a3a;        --good-bg: #e7f6ec;    --good-text: #0b6b2f;
+  --warning: #f2a600;     --warning-bg: #fdf4dc;  --warning-text: #8a5a00;
+  --serious: #ea6a2c;     --serious-bg: #fdece3;  --serious-text: #a2400e;
+  --critical: #d23b3c;    --critical-bg: #fbe9e9; --critical-text: #a42526;
+  --info: #257de0;        --info-bg: #e8f1fc;     --info-text: #1b5fae;
+
+  /* Séries de gráfico — ordem fixa, validada (CVD adjacente ΔE >= 17, normal >= 20.5).
+     Slots 3, 5 e 6 ficam < 3:1 no branco: exigem rótulo direto ou tabela. */
+  --series-1: #1f8763;  /* verde da marca, versão mais saturada para dados */
+  --series-2: #257de0;  /* azul */
+  --series-3: #f47230;  /* laranja */
+  --series-4: #6a4ce2;  /* violeta */
+  --series-5: #f2a600;  /* amarelo */
+  --series-6: #ee7fac;  /* rosa */
+  /* Sequencial (magnitude, ex.: heatmap): verde claro → escuro */
+  --seq-0: var(--brand-50); --seq-1: var(--brand-100); --seq-2: var(--brand-200); --seq-3: var(--brand-300);
+  --seq-4: var(--brand-400); --seq-5: var(--brand-500); --seq-6: var(--brand-600); --seq-7: var(--brand-800);
+  --grid: #edf0ee;
+  --axis: #8a9590;
+
+  /* Forma */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 20, 0.05);
+  --shadow: 0 1px 2px rgba(16, 24, 20, 0.04), 0 8px 24px -12px rgba(16, 24, 20, 0.12);
+  --shadow-lg: 0 20px 50px -20px rgba(16, 24, 20, 0.25);
+  --focus: 0 0 0 3px rgba(19, 107, 81, 0.18);
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Aliases do tema antigo — mantidos só enquanto as áreas migram; não use em código novo */
+  --violet: var(--brand);
+  --violet-2: var(--brand-600);
+  --blue: var(--series-2);
+  --cyan: var(--series-2);
+  --green: var(--good);
+  --amber: var(--warning);
+  --pink: var(--series-6);
+  --red: var(--critical);
+  --grad: var(--brand);
+}
+
+/* ==========================================================================
+   Modo escuro — selecionado (não é inversão automática): cada token tem seu
+   passo escuro. Ativo quando o usuário escolhe "escuro" ou, em "sistema",
+   quando o SO está escuro. O atributo data-theme fica no <html>.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Marca: rampa invertida (tons "soft" viram verdes escuros sobre o fundo escuro) */
+  --brand-50:  #0d241b;
+  --brand-100: #10372a;
+  --brand-200: #0f543f;
+  --brand-300: #136b51;
+  --brand-400: #369374;
+  --brand-500: #5fb998;
+  --brand-600: #8cd6b9;
+  --brand-700: #a9e4cc;
+  --brand-800: #d9f7ea;
+  --brand-900: #ecfbf4;
+  --brand: #1f8763;        /* fundo de botão/realce: mais claro que #136B51 para destacar no escuro */
+  --brand-hover: #26976f;
+  --on-brand: #ffffff;
+
+  --bg: #0c1210;
+  --bg-2: #111815;
+  --surface: #151c19;
+  --surface-2: #1b2420;
+  --surface-3: #222c28;
+  --border: #26302c;
+  --border-2: #34413b;
+
+  --text: #e7eeea;
+  --text-2: #b4c1bb;
+  --muted: #84928c;
+
+  --good: #2fbf5f;      --good-bg: #12291b;     --good-text: #86e0a4;
+  --warning: #f2b33a;   --warning-bg: #2c2311;  --warning-text: #f5cf7a;
+  --serious: #f08a55;   --serious-bg: #2e1d14;  --serious-text: #f6b08c;
+  --critical: #ec5a5b;  --critical-bg: #2e1718; --critical-text: #f5a3a3;
+  --info: #4f9cf0;      --info-bg: #13233a;     --info-text: #9cc6f6;
+
+  /* Séries no escuro — mesma ordem, passos validados contra #151c19 (todas >= 3:1) */
+  --series-1: #2a9d74;
+  --series-2: #338ced;
+  --series-3: #e76624;
+  --series-4: #9887ef;
+  --series-5: #d28e05;
+  --series-6: #e24d8b;
+  /* Sequencial no escuro: perto do fundo = pouco, claro = muito */
+  --seq-0: #13231d; --seq-1: #10372a; --seq-2: #0f543f; --seq-3: #136b51;
+  --seq-4: #369374; --seq-5: #5fb998; --seq-6: #8cd6b9; --seq-7: #d9f7ea;
+  --grid: #222c28;
+  --axis: #7d8a85;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
+  --focus: 0 0 0 3px rgba(42, 157, 116, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    /* Marca: rampa invertida (tons "soft" viram verdes escuros sobre o fundo escuro) */
+    --brand-50:  #0d241b;
+    --brand-100: #10372a;
+    --brand-200: #0f543f;
+    --brand-300: #136b51;
+    --brand-400: #369374;
+    --brand-500: #5fb998;
+    --brand-600: #8cd6b9;
+    --brand-700: #a9e4cc;
+    --brand-800: #d9f7ea;
+    --brand-900: #ecfbf4;
+    --brand: #1f8763;        /* fundo de botão/realce: mais claro que #136B51 para destacar no escuro */
+    --brand-hover: #26976f;
+    --on-brand: #ffffff;
+
+    --bg: #0c1210;
+    --bg-2: #111815;
+    --surface: #151c19;
+    --surface-2: #1b2420;
+    --surface-3: #222c28;
+    --border: #26302c;
+    --border-2: #34413b;
+
+    --text: #e7eeea;
+    --text-2: #b4c1bb;
+    --muted: #84928c;
+
+    --good: #2fbf5f;      --good-bg: #12291b;     --good-text: #86e0a4;
+    --warning: #f2b33a;   --warning-bg: #2c2311;  --warning-text: #f5cf7a;
+    --serious: #f08a55;   --serious-bg: #2e1d14;  --serious-text: #f6b08c;
+    --critical: #ec5a5b;  --critical-bg: #2e1718; --critical-text: #f5a3a3;
+    --info: #4f9cf0;      --info-bg: #13233a;     --info-text: #9cc6f6;
+
+    /* Séries no escuro — mesma ordem, passos validados contra #151c19 (todas >= 3:1) */
+    --series-1: #2a9d74;
+    --series-2: #338ced;
+    --series-3: #e76624;
+    --series-4: #9887ef;
+    --series-5: #d28e05;
+    --series-6: #e24d8b;
+    /* Sequencial no escuro: perto do fundo = pouco, claro = muito */
+    --seq-0: #13231d; --seq-1: #10372a; --seq-2: #0f543f; --seq-3: #136b51;
+    --seq-4: #369374; --seq-5: #5fb998; --seq-6: #8cd6b9; --seq-7: #d9f7ea;
+    --grid: #222c28;
+    --axis: #7d8a85;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 20px 50px -20px rgba(0, 0, 0, 0.75);
+    --focus: 0 0 0 3px rgba(42, 157, 116, 0.35);
+  }
+}

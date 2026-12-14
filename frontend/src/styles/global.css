@@ -1,0 +1,10 @@
+/* HelpIA — ponto de entrada dos estilos. Cada área tem seu arquivo. */
+@import './tokens.css';
+@import './base.css';
+@import './components.css';
+@import './layout.css';
+@import './dashboard.css';
+@import './inbox.css';
+@import './portal.css';
+@import './responsive.css';
+@import './theme.css';

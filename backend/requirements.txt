@@ -1,0 +1,14 @@
+# Versões fixadas (auditadas com pip-audit em 2026-12-14). Para atualizar:
+#   pip install -U <pacote>  ->  rode os testes  ->  pip-audit -r requirements.txt  ->  ajuste o pin aqui.
+fastapi==0.168.0
+starlette==1.10.0
+uvicorn[standard]==0.56.0
+sqlalchemy==2.1.10
+pymysql==1.2.4
+cryptography==51.0.1
+httpx==0.29.0
+python-dotenv==1.2.4
+pydantic==2.14.4
+
+# Apenas para desenvolvimento/testes
+pytest==9.2.0

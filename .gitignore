@@ -1,0 +1,39 @@
+# ---- Segredos e configuração local (NUNCA versionar) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Python ----
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# ---- Banco local / dados ----
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- Node / Vite ----
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+*.local
+npm-debug.log*
+
+# ---- Editor / SO / ferramentas locais ----
+.claude/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
