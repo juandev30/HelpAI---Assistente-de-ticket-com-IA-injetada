@@ -150,7 +150,7 @@ export default function Conversation({ ticket, loading, agent, onSend, onUpdate,
             </div>
             {!humanOwns && !internal && (
               <div className="composer-hint">
-                <Hand size={12} /> Ao responder, você assume o ticket como <b>{agent}</b> e a IA deixa de enviar respostas automáticas.
+                <Hand size={12} /><span>Ao responder, você assume o ticket como <b>{agent}</b> e a IA deixa de enviar respostas automáticas.</span>
               </div>
             )}
             {internal && (

@@ -73,12 +73,15 @@ export function fmtMinutes(min) {
   return `${h}h ${Math.round(min % 60)}min`
 }
 
+/** Iniciais para avatar: ignora o que vem entre parênteses e pega só letras ("Marcos (Suporte)" → "M"). */
 export const initials = (name = '') =>
   name
-    .split(' ')
+    .replace(/\(.*?\)/g, ' ')
+    .split(/\s+/)
+    .map((p) => p.match(/\p{L}/u)?.[0])
     .filter(Boolean)
     .slice(0, 2)
-    .map((p) => p[0].toUpperCase())
     .join('')
+    .toUpperCase()
 
 export const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })

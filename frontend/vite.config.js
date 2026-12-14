@@ -30,17 +30,20 @@ const cspMeta = () => ({
   ],
 })
 
-// Em desenvolvimento, /api e /ws são encaminhados ao backend FastAPI.
+// Em desenvolvimento, /api e /ws são encaminhados ao backend FastAPI
+// (padrão 127.0.0.1:8000; mude com a variável de ambiente HELPIA_API_PORT).
+const apiPort = process.env.HELPIA_API_PORT || '8000'
+
 export default defineConfig({
   plugins: [react(), cspMeta()],
   build: {
     sourcemap: false, // não publica o código-fonte junto do bundle
   },
   server: {
-    port: 5173,
+    port: Number(process.env.HELPIA_WEB_PORT) || 5173,
     proxy: {
-      '/api': 'http://127.0.0.1:8000',
-      '/ws': { target: 'ws://127.0.0.1:8000', ws: true },
+      '/api': `http://127.0.0.1:${apiPort}`,
+      '/ws': { target: `ws://127.0.0.1:${apiPort}`, ws: true },
     },
   },
 })
