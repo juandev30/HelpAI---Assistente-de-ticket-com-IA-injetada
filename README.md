@@ -249,7 +249,7 @@ npm run dev
 | http://localhost:5173/admin | Painel administrativo (login) |
 | http://localhost:8000/docs | Documentação interativa da API |
 
-> **Atalhos no Windows:** `.\iniciar-helpia.ps1` sobe MySQL (se necessário), backend e frontend de uma vez;
+> **Atalhos no Windows:** `.\iniciar-helpia.ps1` sobe MySQL (se necessário), backend e frontend de uma vez — se a porta 5173 ou 8000 estiver ocupada por outro projeto, usa a próxima livre e mostra o endereço;
 > `.\criar-admin.ps1` cria ou redefine um administrador pelo terminal.
 
 **3. Testes**

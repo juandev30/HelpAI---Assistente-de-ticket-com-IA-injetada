@@ -16,6 +16,14 @@ function Wait-Port($port, $name, $seconds = 40) {
     for ($i = 0; $i -lt $seconds * 2; $i++) { if (Test-Port $port) { Write-Host "  OK  $name (porta $port)" -ForegroundColor Green; return $true }; Start-Sleep -Milliseconds 500 }
     Write-Host "  ERRO  $name não respondeu na porta $port" -ForegroundColor Red; return $false
 }
+# Lê uma URL local; devolve o texto ou $null (porta fechada, erro, outro app que não responde).
+function Get-Local($url) {
+    try { (Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 3).Content } catch { $null }
+}
+# Uma porta ocupada só conta como HelpIA se responder como o HelpIA: outro projeto pode estar nela.
+function Test-HelpIAApi($port) { $r = Get-Local "http://127.0.0.1:$port/api/health"; [bool]($r -and $r -match '"ai_mode"') }
+function Test-HelpIAWeb($port) { $r = Get-Local "http://localhost:$port/"; [bool]($r -and $r -match '<title>HelpIA') }
+function Find-FreePort($from, $to) { foreach ($p in $from..$to) { if (-not (Test-Port $p)) { return $p } }; return $null }
 
 Write-Host "`nIniciando HelpIA...`n" -ForegroundColor Magenta
 
@@ -31,23 +39,33 @@ else {
     if (-not (Wait-Port 3306 'MySQL')) { exit 1 }
 }
 
-# 2. Backend
-if (Test-Port 8000) { Write-Host "  OK  Backend já está rodando" -ForegroundColor Green }
+# 2. Backend (porta 8000; se outro programa estiver nela, usa a próxima livre)
+$apiPort = $null
+foreach ($p in 8000..8010) { if (Test-HelpIAApi $p) { $apiPort = $p; break } }
+if ($apiPort) { Write-Host "  OK  Backend já está rodando (porta $apiPort)" -ForegroundColor Green }
 else {
-    Start-Process powershell -ArgumentList '-NoExit', '-Command', "`$host.UI.RawUI.WindowTitle='HelpIA backend'; Set-Location '$root\backend'; .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000" -WindowStyle Minimized
-    if (-not (Wait-Port 8000 'Backend')) { exit 1 }
+    $apiPort = Find-FreePort 8000 8010
+    if (-not $apiPort) { Write-Host "  ERRO  Nenhuma porta livre entre 8000 e 8010 para o backend." -ForegroundColor Red; exit 1 }
+    if ($apiPort -ne 8000) { Write-Host "  AVISO  A porta 8000 está ocupada por outro programa; usando a $apiPort." -ForegroundColor Yellow }
+    Start-Process powershell -ArgumentList '-NoExit', '-Command', "`$host.UI.RawUI.WindowTitle='HelpIA backend'; Set-Location '$root\backend'; .\.venv\Scripts\python.exe -m uvicorn app.main:app --port $apiPort" -WindowStyle Minimized
+    if (-not (Wait-Port $apiPort 'Backend')) { exit 1 }
 }
 
-# 3. Frontend
-if (Test-Port 5173) { Write-Host "  OK  Frontend já está rodando" -ForegroundColor Green }
+# 3. Frontend (porta 5173; se outro projeto estiver nela, usa a próxima livre)
+$webPort = $null
+foreach ($p in 5173..5183) { if (Test-HelpIAWeb $p) { $webPort = $p; break } }
+if ($webPort) { Write-Host "  OK  Frontend já está rodando (porta $webPort)" -ForegroundColor Green }
 else {
-    Start-Process powershell -ArgumentList '-NoExit', '-Command', "`$host.UI.RawUI.WindowTitle='HelpIA frontend'; Set-Location '$root\frontend'; npm run dev" -WindowStyle Minimized
-    if (-not (Wait-Port 5173 'Frontend')) { exit 1 }
+    $webPort = Find-FreePort 5173 5183
+    if (-not $webPort) { Write-Host "  ERRO  Nenhuma porta livre entre 5173 e 5183 para o frontend." -ForegroundColor Red; exit 1 }
+    if ($webPort -ne 5173) { Write-Host "  AVISO  A porta 5173 está ocupada por outro projeto; usando a $webPort." -ForegroundColor Yellow }
+    Start-Process powershell -ArgumentList '-NoExit', '-Command', "`$host.UI.RawUI.WindowTitle='HelpIA frontend'; `$env:HELPIA_API_PORT='$apiPort'; Set-Location '$root\frontend'; npx vite --port $webPort --strictPort" -WindowStyle Minimized
+    if (-not (Wait-Port $webPort 'Frontend')) { exit 1 }
 }
 
 Write-Host "`nPronto!" -ForegroundColor Green
-Write-Host "  Portal do cliente:   http://localhost:5173/"
-Write-Host "  Painel admin:        http://localhost:5173/admin"
-Write-Host "  API (docs):          http://localhost:8000/docs`n"
+Write-Host "  Portal do cliente:   http://localhost:$webPort/"
+Write-Host "  Painel admin:        http://localhost:$webPort/admin"
+Write-Host "  API (docs):          http://localhost:$apiPort/docs`n"
 Write-Host "Para parar: feche as janelas 'HelpIA backend', 'HelpIA frontend' e a do mysqld.`n"
-Start-Process 'http://localhost:5173/admin'
+Start-Process "http://localhost:$webPort/admin"
