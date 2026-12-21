@@ -1,6 +1,6 @@
 # Versões fixadas (auditadas com pip-audit em 2026-12-14). Para atualizar:
 #   pip install -U <pacote>  ->  rode os testes  ->  pip-audit -r requirements.txt  ->  ajuste o pin aqui.
-fastapi==0.168.0
+fastapi==0.168.3
 starlette==1.10.0
 uvicorn[standard]==0.56.0
 sqlalchemy==2.1.10
